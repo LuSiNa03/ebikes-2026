@@ -26,6 +26,20 @@ class User extends Authenticatable implements FilamentUser, HasAvatar
         'name',
         'email',
         'password',
+        'ktp_image',
+        'bio',
+        'social_link',
+        'profile_photo',
+        'address',
+        'rating',
+        'is_banned',
+        'suspended_until',
+        'is_approved',
+        'user_code',
+        'owner_code',
+        'latitude',
+        'longitude',
+        'phone',
     ];
 
     /**
@@ -47,7 +61,13 @@ class User extends Authenticatable implements FilamentUser, HasAvatar
     {
         return [
             'email_verified_at' => 'datetime',
-            'password' => 'hashed',
+            'password'          => 'hashed',
+            'is_banned'         => 'boolean',
+            'suspended_until'   => 'datetime',
+            'is_approved'       => 'boolean',
+            'rating'            => 'float',
+            'latitude'          => 'float',
+            'longitude'         => 'float',
         ];
     }
 
@@ -64,6 +84,65 @@ class User extends Authenticatable implements FilamentUser, HasAvatar
 
     public function canAccessPanel(Panel $panel): bool
     {
+        // Akun yang diblokir tidak bisa masuk ke panel manapun
+        if ($this->is_banned || ($this->suspended_until && $this->suspended_until->isFuture())) {
+            return false;
+        }
+
+        if ($panel->getId() === 'admin') {
+            return $this->hasRole('super_admin');
+        }
+
+        if ($panel->getId() === 'owner') {
+            return $this->hasRole('pemilik_rental') && $this->is_approved;
+        }
+
         return true;
+    }
+
+    public function bikes()
+    {
+        return $this->hasMany(Bike::class);
+    }
+
+    public function rentals()
+    {
+        return $this->hasMany(Rental::class);
+    }
+
+    public function generateRoleCode(): void
+    {
+        if ($this->hasRole('user') && !$this->user_code) {
+            $count = static::whereNotNull('user_code')->count() + 1;
+            $this->update([
+                'user_code' => 'USR-' . str_pad((string)$count, 6, '0', STR_PAD_LEFT),
+                'owner_code' => null,
+            ]);
+        } elseif ($this->hasRole('pemilik_rental') && !$this->owner_code) {
+            $count = static::whereNotNull('owner_code')->count() + 1;
+            $this->update([
+                'owner_code' => 'OWN-' . str_pad((string)$count, 6, '0', STR_PAD_LEFT),
+                'user_code' => null,
+            ]);
+        }
+    }
+
+    protected static function booted(): void
+    {
+        static::saved(function (User $user) {
+            if (($user->hasRole('user') && !$user->user_code) || ($user->hasRole('pemilik_rental') && !$user->owner_code)) {
+                $user->generateRoleCode();
+            }
+        });
+    }
+
+    public function reviews()
+    {
+        return $this->morphMany(Review::class, 'reviewable');
+    }
+
+    public function givenReviews()
+    {
+        return $this->hasMany(Review::class, 'user_id');
     }
 }

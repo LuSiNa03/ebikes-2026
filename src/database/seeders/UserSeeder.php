@@ -14,16 +14,29 @@ class UserSeeder extends Seeder
      */
     public function run(): void
     {
-        $user = User::firstOrCreate(
-            ['email' => 'admin@admin.com'],
-            ['name' => 'Super Admin', 'password' => Hash::make('password')]
-        );
-        $user->assignRole('super_admin');
+        \Illuminate\Support\Facades\Schema::disableForeignKeyConstraints();
+        User::query()->delete();
+        \Illuminate\Support\Facades\Schema::enableForeignKeyConstraints();
 
-        $user = User::firstOrCreate(
-            ['email' => 'user@admin.com'],
-            ['name' => 'User Account', 'password' => Hash::make('password')]
-        );
+        $admin = User::create([
+            'name' => 'Super Admin',
+            'email' => 'superadmin@gmail.com',
+            'password' => Hash::make('password'),
+        ]);
+        $admin->assignRole('super_admin');
+
+        $owner = User::create([
+            'name' => 'Pemilik Rental',
+            'email' => 'owner@gmail.com',
+            'password' => Hash::make('password'),
+        ]);
+        $owner->assignRole('pemilik_rental');
+
+        $user = User::create([
+            'name' => 'Fadhil Test User',
+            'email' => 'fadhil@gmail.com',
+            'password' => Hash::make('password'),
+        ]);
         $user->assignRole('user');
     }
 }

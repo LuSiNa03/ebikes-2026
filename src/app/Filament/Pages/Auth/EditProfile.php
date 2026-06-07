@@ -114,19 +114,21 @@ class EditProfile extends BaseEditProfile
                         $this->getEmailFormComponent()
                             ->inlineLabel(false)
                             ->columnSpan(2),
-                        Forms\Components\TextInput::make('Current password')
-                            ->label('Current Password')
-                            ->password()
-                            ->required()
-                            ->currentPassword()
-                            ->revealable()
-                            ->inlineLabel(false)
-                            ->columnSpan(2),
-                        $this->getPasswordFormComponent()
-                            ->inlineLabel(false),
-                        $this->getPasswordConfirmationFormComponent()
-                            ->inlineLabel(false)
-                            ->visible(true),
+                        Forms\Components\TextInput::make('phone')
+                            ->label('No. HP / WhatsApp')
+                            ->maxLength(20)
+                            ->columnSpan(2)
+                            ->visible(fn () => auth()->user()->hasRole('pemilik_rental')),
+                        Forms\Components\Textarea::make('address')
+                            ->label('Alamat Usaha / Toko')
+                            ->columnSpanFull()
+                            ->visible(fn () => auth()->user()->hasRole('pemilik_rental')),
+                        Forms\Components\FileUpload::make('profile_photo')
+                            ->label('Foto Usaha / Tempat Rental')
+                            ->directory('profile_photos')
+                            ->image()
+                            ->columnSpanFull()
+                            ->visible(fn () => auth()->user()->hasRole('pemilik_rental')),
                     ])
                     ->columnSpan(4)
                     ->columns(2),

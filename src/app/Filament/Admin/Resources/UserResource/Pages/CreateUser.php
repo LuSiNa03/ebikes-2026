@@ -9,6 +9,13 @@ class CreateUser extends CreateRecord
 {
     protected static string $resource = UserResource::class;
 
+    protected function afterCreate(): void
+    {
+        $user = $this->record;
+        $user->assignRole('user');
+        $user->generateRoleCode();
+    }
+
     protected function getRedirectUrl(): string
     {
         return $this->getResource()::getUrl('index');

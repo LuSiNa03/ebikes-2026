@@ -8,3 +8,120 @@
 .grid-image .filepond--item {
     width: calc(33.3% - 0.5em);
 }
+
+/* Apply Poppins typography globally */
+* {
+    font-family: 'Poppins', sans-serif !important;
+}
+
+h1, .fi-header-heading {
+    font-weight: 700 !important;
+    color: #164e63 !important; /* Elegant deep teal for primary headings */
+}
+
+h2, h3, .fi-section-header-heading, .fi-ta-header-title {
+    font-weight: 600 !important;
+    color: #164e63 !important;
+}
+
+.fi-sidebar-item-label, .fi-ta-col-wrp, label {
+    font-weight: 500 !important;
+    color: #2d3748 !important;
+}
+
+/* Background Utama */
+body, .fi-layout, .fi-simple-layout, .fi-simple-page {
+    background-color: #E3FDFD !important;
+    background-image: none !important;
+    color: #2d3748 !important;
+}
+
+/* Sidebar, Navbar, dan Halaman Login Simple Card */
+.fi-sidebar, .fi-topbar, .fi-simple-main, .fi-modal-window {
+    background-color: #CBF1F5 !important;
+    border-color: #A6E3E9 !important;
+}
+
+/* Cards dan Section Tables */
+.fi-card, .fi-section, .fi-ta-ctn, .fi-ta {
+    background-color: #FFFFFF !important;
+    border: 1px solid #A6E3E9 !important;
+    border-radius: 14px !important;
+    box-shadow: 0 4px 20px -2px rgba(113, 201, 206, 0.15) !important;
+}
+
+/* Sidebar Menu Active State & Hover */
+.fi-sidebar-item-active {
+    background-color: #71C9CE !important;
+    border-radius: 8px !important;
+}
+.fi-sidebar-item-active * {
+    color: #FFFFFF !important;
+}
+.fi-sidebar-item:hover:not(.fi-sidebar-item-active) {
+    background-color: #A6E3E9 !important;
+    border-radius: 8px !important;
+}
+
+/* Tabel Styling */
+.fi-ta-header {
+    background-color: #CBF1F5 !important;
+}
+.fi-ta-header-cell {
+    color: #164e63 !important;
+    font-weight: 600 !important;
+}
+.fi-ta-record {
+    border-bottom: 1px solid #A6E3E9 !important;
+}
+
+/* Input Fields */
+.fi-input-wrp {
+    background-color: #FFFFFF !important;
+    border: 1.5px solid #A6E3E9 !important;
+    box-shadow: none !important;
+    border-radius: 8px !important;
+}
+.fi-input-wrp:focus-within {
+    border-color: #71C9CE !important;
+    box-shadow: 0 0 0 3px rgba(113, 201, 206, 0.25) !important;
+}
+.fi-input {
+    color: #2d3748 !important;
+    font-weight: 400 !important;
+}
+
+/* Buttons (Primary & Custom) */
+.fi-btn-color-primary, button[type="submit"], .fi-btn-color-primary span, .fi-btn-color-primary * {
+    background-color: #71C9CE !important;
+    color: #FFFFFF !important;
+    font-weight: 500 !important;
+    border-radius: 8px !important;
+    border: none !important;
+}
+.fi-btn-color-primary:hover, button[type="submit"]:hover {
+    background-color: #52b2b8 !important;
+    box-shadow: 0 4px 12px rgba(82, 178, 184, 0.3) !important;
+}
+
+/* Simple/Login Page Elements Override */
+.fi-simple-main {
+    background-color: #FFFFFF !important;
+    border: 1.5px solid #A6E3E9 !important;
+    border-radius: 16px !important;
+    box-shadow: 0 10px 30px rgba(113, 201, 206, 0.2) !important;
+}
+.fi-simple-main label, .fi-simple-main span, .fi-simple-main p, .fi-simple-main h1 {
+    color: #2d3748 !important;
+}
+.fi-simple-main h1 {
+    color: #164e63 !important;
+}
+.fi-simple-main a {
+    color: #71C9CE !important;
+    font-weight: 500 !important;
+}
+.fi-simple-main a:hover {
+    color: #52b2b8 !important;
+    text-decoration: underline !important;
+}

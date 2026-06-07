@@ -18,6 +18,19 @@ export default {
         "./resources/views/filament/**/*.blade.php",
         "./vendor/filament/**/*.blade.php",
     ],
+    theme: {
+        extend: {
+            colors: {
+                primary: '#1B3C53',
+                secondary: '#456882',
+                surface: '#D2C1B6',
+                background: '#F9F3EF',
+            },
+            fontFamily: {
+                sans: ['Inter', ...defaultTheme.fontFamily.sans],
+            },
+        },
+    },
     darkMode: "class",
     plugins: [
         require("@tailwindcss/forms"),
